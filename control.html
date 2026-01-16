@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Scoreboard Control</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: #fff;
+  padding: 20px;
+}
+input, button {
+  font-size: 18px;
+  margin: 6px;
+}
+button {
+  padding: 6px 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Basketball Scoreboard Control</h2>
+
+Home Team <input id="homeName" value="HOME"><br>
+Home Score <input id="homeScore" value="0"><br><br>
+
+Away Team <input id="awayName" value="AWAY"><br>
+Away Score <input id="awayScore" value="0"><br><br>
+
+Period <input id="period" value="Q1"><br><br>
+
+Clock (seconds) <input id="clockInput" value="480"><br><br>
+
+<button onclick="update()">Update</button>
+<button onclick="startClock()">Start</button>
+<button onclick="stopClock()">Stop</button>
+<button onclick="resetClock()">Reset</button>
+
+<script>
+let timer = null;
+
+function update() {
+  localStorage.homeName = homeName.value;
+  localStorage.awayName = awayName.value;
+  localStorage.homeScore = homeScore.value;
+  localStorage.awayScore = awayScore.value;
+  localStorage.period = period.value;
+}
+
+function startClock() {
+  if (timer) return;
+  timer = setInterval(() => {
+    let t = parseInt(localStorage.clock || clockInput.value);
+    if (t > 0) {
+      localStorage.clock = t - 1;
+    }
+  }, 1000);
+}
+
+function stopClock() {
+  clearInterval(timer);
+  timer = null;
+}
+
+function resetClock() {
+  localStorage.clock = clockInput.value;
+}
+</script>
+
+</body>
+</html>
